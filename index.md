@@ -2,16 +2,16 @@
 layout: home
 title: ByeByeBryan
 lede: Games, graphics, simulation, and tools for my own desktop.
-social_image: /assets/projects/cubey-workshop.jpg?v=12a78aab3c
-social_image_alt: An authored SDF robot rendered by Cubey's Vulkan engine.
+social_image: /assets/projects/cubey-workshop.jpg?v=9f7e0db8fe
+social_image_alt: An authored SDF hill observatory rendered by Cubey's Vulkan engine.
 projects:
   - name: Cubey
     kind: Graphics & simulation
     description: A graphics and simulation workshop with a C++20/Vulkan engine, shared materials, and authored SDF.
     media: video
-    video: /assets/projects/cubey-reel.mp4?v=a8be4d4c23
-    image: /assets/projects/cubey-workshop.webp?v=e56a7f1193
-    image_alt: "Edited native demos: ocean waves, twelve materials at dusk, and a saved SDF robot construction replay at twice speed."
+    video: /assets/projects/cubey-reel.mp4?v=4cdf3a7e37
+    image: /assets/projects/cubey-workshop.webp?v=559812b29b
+    image_alt: "Edited native demos: ocean waves, twelve materials, the final saved SDF robot replay at twice speed, and matched observatory intact and section still views."
     links:
       - label: Showcase
         url: https://dev.byebyebryan.com/cubey/
