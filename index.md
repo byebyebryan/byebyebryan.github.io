@@ -1,13 +1,17 @@
 ---
 layout: home
 title: ByeByeBryan
-lede: Games, graphics, simulation, and tools for my own desktop.
+lede: >-
+  I build [games](#gomoku2d), simulate [flight](#powered-descent-lab) and [fluids](#cubey),
+  and tinker with my [Linux desktop](#niri-plus).
 social_image: /assets/projects/cubey-workshop.jpg?v=9f7e0db8fe
 social_image_alt: An authored SDF hill observatory rendered by Cubey's Vulkan engine.
 projects:
   - name: Cubey
+    id: cubey
+    legacy_id: project-1
     kind: Graphics & simulation
-    description: A graphics and simulation workshop with a C++20/Vulkan engine, shared materials, and authored SDF.
+    description: A C++20 graphics engine built on Vulkan. Watch light play across the ocean or step through a smoke simulation.
     media: video
     video: /assets/projects/cubey-reel.mp4?v=4cdf3a7e37
     image: /assets/projects/cubey-workshop.webp?v=559812b29b
@@ -15,88 +19,137 @@ projects:
     links:
       - label: Showcase
         url: https://dev.byebyebryan.com/cubey/
+      - label: Visual lessons
+        url: https://dev.byebyebryan.com/cubey/lessons/
       - label: Code
         url: https://github.com/byebyebryan/cubey
   - name: Powered Descent Lab
-    kind: Flight research
-    description: Rocket guidance, terrain-aware planning, and deterministic flight evaluation.
+    id: powered-descent-lab
+    legacy_id: project-2
+    kind: Flight simulation
+    description: Can the lander clear the ridge and still reach the pad? I test rocket guidance in a Rust simulator. This flight replays at 6× speed.
     media: video
     video: /assets/projects/powered-descent-terrain.mp4?v=3d765571fb
     image: /assets/projects/powered-descent-terrain.svg?v=634efd128e
-    image_alt: White vector lander with red thrust, green landing pads and a cyan flight trail across procedural mountains on black. Verified flight at six times speed.
+    image_alt: A lander follows a cyan path over mountain ridges to a green pad. Recorded flight at six times speed, with the lander enlarged for visibility.
     links:
+      - label: How guidance works
+        url: https://github.com/byebyebryan/powered-descent-lab/blob/main/docs/guidance.md
       - label: Code
         url: https://github.com/byebyebryan/powered-descent-lab
   - name: Gomoku2D
+    id: gomoku2d
+    legacy_id: project-3
     kind: Browser game
-    description: Gomoku and Renju with tactical hints, replay analysis and shareable games. Built with AI, with design reviews and bot experiments open to inspect.
+    description: Play Gomoku or Renju in English or Simplified Chinese. Rewind a game, try another move or see how I built it with AI.
     media: video
-    video: /assets/projects/gomoku2d.mp4?v=b81df82283
-    image: /assets/projects/gomoku2d.png?v=8e17ac7d81
-    image_alt: "Gomoku2D demo: a guest move and bot response, analysis of the same game, sharing a position, and native pixel-art inspection."
+    video: /assets/projects/gomoku2d.mp4?v=c24e6d53f5
+    image: /assets/projects/gomoku2d.png?v=e3c4ff6f50
+    image_alt: Replay a finished game, switch to Chinese at move 27, play White’s winning stone, then inspect the replay sharing controls and their pixel art.
     links:
       - label: Play
         url: https://gomoku2d.byebyebryan.com/
+      - label: Replays
+        url: https://gomoku2d.byebyebryan.com/guide/#examples
       - label: Dev site
         url: https://gomoku2d.byebyebryan.com/dev/
       - label: Code
         url: https://github.com/byebyebryan/gomoku2d
   - name: Raster 90
-    kind: Wear OS & Amazfit
-    description: A bitmap watch face with its own pixel type and icon family.
+    id: raster90
+    legacy_id: project-4
+    kind: Watch face
+    description: A 150 × 150 grid, custom type and pixel weather icons. I made this watch face for Wear OS 5 and the original Amazfit Balance.
     media: watches
+    image: /assets/projects/raster90-preview.png?v=fed4172d3e
+    motion: /assets/projects/raster90-preview.gif?v=9b0e73cafe
     links:
-      - label: Visuals & assets
+      - label: Pixel guide
         url: https://dev.byebyebryan.com/raster90/
+      - label: Balance releases
+        url: https://github.com/byebyebryan/raster90/releases
       - label: Code
         url: https://github.com/byebyebryan/raster90
   - name: Codex Plus
-    kind: Agent workflows
-    description: Workers, watches, later checks, peer messages, and browser reports around the native Codex CLI.
+    id: codex-plus
+    legacy_id: project-5
+    kind: Developer tools
+    description: Ask Codex to watch a build, hand work to another session or turn the results into a browser report, all from the CLI.
     media: codex
+    prompt: Watch the status page and tell me when uploads reopen.
+    reply: Uploads reopened at 10:42.
     links:
-      - label: Walkthrough
+      - label: Overview
         url: https://dev.byebyebryan.com/codex-plus/
+      - label: Walkthrough
+        url: https://dev.byebyebryan.com/codex-plus/walkthrough/
       - label: Code
         url: https://github.com/byebyebryan/codex-plus
   - name: Desk displays
-    kind: Hardware & interfaces
-    description: A USB notification panel and a live reflective dashboard for Codex conversations across machines.
+    id: desk-displays
+    legacy_id: project-6
+    kind: Embedded hardware
+    description: I swipe through Linux notifications on one ESP32 screen. A second, reflective screen shows which Codex sessions need me.
     media: displays
+    scenes:
+      - label: Notifications
+        image: /assets/projects/notification-panel.png?v=79b335adc9
+        motion: /assets/projects/notification-panel.gif?v=add232c35a
+        width: 640
+        height: 172
+        alt: A clock and system readings beside sample notifications in English and Simplified Chinese, with touch controls to browse or dismiss them.
+        caption: Touch LCD · simulated notifications
+      - label: Agent dashboard
+        image: /assets/projects/rlcd-roster.png?v=7bdf6cb770
+        motion: /assets/projects/rlcd-dashboard.gif?v=8b73aadf21
+        width: 400
+        height: 300
+        alt: A monochrome list shows which example Codex sessions are blocked, waiting or working.
+        caption: Reflective LCD · fictional sessions
     links:
       - label: Notification panel
-        url: https://github.com/byebyebryan/esp32-349
-      - label: RLCD dashboard
+        url: https://github.com/byebyebryan/esp32-349/tree/main/projects/notification-panel
+      - label: Agent dashboard
         url: https://github.com/byebyebryan/esp32-rlcd/tree/main/projects/agent-dashboard
-  - name: Fleet Plus
-    kind: Terminal & desktop tools
-    description: Keep Codex sessions in view with a terminal CLI and dashboard, alongside independent host access, native TUI entry and tmux tools.
-    media: observers
+  - name: Niri Plus
+    id: niri-plus
+    kind: Linux desktop
+    description: I keep Chrome and Kitty side by side on Niri. Take a tour of my desktop or borrow the keyboard shortcuts, launchers and audio controls for your own setup.
+    media: desktop
+    scenes:
+      - label: Workspace
+        image: /assets/projects/niri-workspace.png?v=ac521e98ec
+        alt: The Niri Plus site in Chrome on the left, with a sample Git project open in Kitty on the right.
+        caption: Arch reference desktop · Chrome and Kitty
+      - label: Agent picker
+        image: /assets/projects/niri-agents.png?v=e58b730174
+        alt: A Rofi picker showing example agent windows and hosts over the tiled desktop.
+        caption: Agent Plus · fictional hosts and windows
+      - label: Audio
+        image: /assets/projects/niri-audio.png?v=0575adab90
+        alt: A keyboard-operated Rofi menu with audio outputs, inputs and device actions.
+        caption: Arch reference desktop · audio controls
     links:
-      - label: Explore Fleet Plus
+      - label: Tour Niri Plus
+        url: https://dev.byebyebryan.com/niri-plus/
+      - label: Setup guide
+        url: https://dev.byebyebryan.com/niri-plus/setup/
+      - label: Code
+        url: https://github.com/byebyebryan/niri-plus
+    related:
+      - label: Rofi launchers
+        id: project-8
+        url: https://dev.byebyebryan.com/niri-plus/reference/#launchers
+        detail: Pick a host, a tmux session or an agent.
+      - label: Fleet Plus
+        id: project-7
         url: https://dev.byebyebryan.com/fleet-plus/
-      - label: Terminal setup
-        url: https://dev.byebyebryan.com/fleet-plus/start/
-      - label: Agent Observer
-        url: https://github.com/byebyebryan/agent-observer
-  - name: Rofi Plus
-    kind: Desktop tools
-    description: Pick SSH hosts, manage tmux sessions, and open native agent managers across machines.
-    media: rofi
-    links:
-      - label: Choose your tools
-        url: https://dev.byebyebryan.com/fleet-plus/start/
-      - label: SSH Plus
-        url: https://github.com/byebyebryan/rofi-ssh-plus
-      - label: Tmux Plus
-        url: https://github.com/byebyebryan/rofi-tmux-plus
-      - label: Agent Plus
-        url: https://github.com/byebyebryan/rofi-agent-plus
+        detail: Follow Codex sessions across machines.
 tools:
   - name: remote-chrome
-    description: Remote Chrome, local window and notifications.
+    description: Run Chrome on another Linux machine. Waypipe brings the window to your desktop while the browser profile stays remote.
     url: https://github.com/byebyebryan/remote-chrome
   - name: lazy-serializable
-    description: Declare C++ fields once. Serialize in many formats.
+    description: Declare a C++20 struct’s fields once and read or write JSON, text and binary data with a single header.
     url: https://github.com/byebyebryan/lazy-serializable
 ---

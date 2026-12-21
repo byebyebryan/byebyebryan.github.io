@@ -11,9 +11,9 @@
 
   function sync() {
     for (const video of videos) {
-      if (paused || document.hidden || !visible.has(video)) {
+      if (document.hidden || !visible.has(video)) {
         video.pause();
-      } else if (!manuallyPaused.has(video)) {
+      } else if (!paused && video.paused && !manuallyPaused.has(video)) {
         video.play().catch(() => {});
       }
     }
@@ -25,16 +25,18 @@
     button.textContent = paused ? 'Play motion' : 'Pause motion';
   }
 
+  // A global pause stops playback once. Native controls still work after that,
+  // even when another preview enters the viewport.
+  function setPaused(value) {
+    paused = value;
+    if (paused) videos.forEach(video => video.pause());
+    else manuallyPaused.clear();
+    sync();
+  }
+
   button.hidden = false;
-  button.addEventListener('click', () => {
-    paused = !paused;
-    if (!paused) manuallyPaused.clear();
-    sync();
-  });
-  preference.addEventListener('change', () => {
-    paused = preference.matches;
-    sync();
-  });
+  button.addEventListener('click', () => setPaused(!paused));
+  preference.addEventListener('change', () => setPaused(preference.matches));
   document.addEventListener('visibilitychange', sync);
 
   const observer = new IntersectionObserver(entries => {

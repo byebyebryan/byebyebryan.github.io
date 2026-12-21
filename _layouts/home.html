@@ -12,88 +12,79 @@ layout: default
     </div>
   </div>
   <h1>{{ page.title }}</h1>
-  <p class="lede">{{ page.lede }}</p>
+  <div class="lede">{{ page.lede | markdownify }}</div>
 </header>
 
 <section aria-labelledby="selected-work">
   <h2 class="section-label" id="selected-work">Selected projects</h2>
   <div class="project-grid">
     {% for project in page.projects %}
-      <article class="project" aria-labelledby="project-{{ forloop.index }}">
+      {% assign heading = project.id | append: '-title' %}
+      {% assign heading = project.legacy_id | default: heading %}
+      <article class="project project--{{ project.media }}" id="{{ project.id }}" aria-labelledby="{{ heading }}">
         <div class="project-media{% if project.media %} project-media--{{ project.media }}{% endif %}">
           {% case project.media %}
             {% when 'video' %}
               <video class="project-video" controls loop muted playsinline preload="metadata"
-                poster="{{ project.image | relative_url }}" aria-label="{{ project.image_alt }}">
+                poster="{{ project.image | relative_url }}" aria-label="{{ project.image_alt | escape }}">
                 <source src="{{ project.video | relative_url }}" type="video/mp4" />
                 <a href="{{ project.video | relative_url }}">Watch the {{ project.name }} demo</a>
               </video>
             {% when 'codex' %}
-              <figure class="software-preview codex-preview">
-                <div class="preview-topline"><span>codex +</span><span>One continuing conversation</span></div>
-                <p class="codex-prompt">Keep the work moving.</p>
-                <div class="codex-capabilities">
-                  <span>Workers</span><span>Watches</span><span>Later checks</span><span>Peer messages</span><span>Browser reports</span>
-                </div>
-                <figcaption>Native CLI / TUI · workflow overview</figcaption>
+              <figure class="codex-preview">
+                <figcaption><span>codex+</span> Example watch</figcaption>
+                <dl>
+                  <dt>You</dt>
+                  <dd>{{ project.prompt | escape }}</dd>
+                  <dt>Codex</dt>
+                  <dd>{{ project.reply | escape }}</dd>
+                </dl>
               </figure>
-            {% when 'displays' %}
-              <figure class="display-panel">
-                <img src="{{ '/assets/projects/notification-panel.png' | relative_url }}"
-                  alt="Notification-panel UI preview with status indicators, formatted text and touch actions."
-                  width="640" height="172" loading="lazy" />
-                <figcaption>Notification panel · UI preview</figcaption>
-              </figure>
-              <figure class="display-roster">
-                <img src="{{ '/assets/projects/rlcd-roster.png' | relative_url }}?v=7bdf6cb770"
-                  data-still-src="{{ '/assets/projects/rlcd-roster.png' | relative_url }}?v=7bdf6cb770"
-                  data-motion-src="{{ '/assets/projects/rlcd-dashboard.gif' | relative_url }}"
-                  alt="RLCD dashboard native-render demo with fictional Codex conversations, host badges, activity ages and blocked, waiting and working states."
-                  width="400" height="300" loading="lazy" />
-                <figcaption>RLCD dashboard · fictional demo data</figcaption>
-              </figure>
-            {% when 'observers' %}
-              <figure class="software-preview observer-preview">
-                <div class="preview-topline"><span>Fleet Plus</span><span>Local + configured hosts</span></div>
-                <p class="observer-name">Agent Observer</p>
-                <p class="observer-purpose">Keep your sessions in view.</p>
-                <ul class="observer-workflows" aria-label="Observation workflows">
-                  <li>Quick check</li><li>Investigate</li><li>Keep watch</li>
-                </ul>
-                <figcaption>CLI + dashboard · workflow overview</figcaption>
-              </figure>
-            {% when 'rofi' %}
-              <figure class="software-preview rofi-preview">
-                <div class="preview-topline"><span>Rofi Plus</span><span>Find your next context</span></div>
-                <div class="picker-overview">
-                  <div><span class="picker-symbol" aria-hidden="true">↗</span><strong>SSH Plus</strong><span>Connect to a host</span></div>
-                  <div><span class="picker-symbol" aria-hidden="true">▤</span><strong>Tmux Plus</strong><span>Open a tmux session</span></div>
-                  <div><span class="picker-symbol" aria-hidden="true">›</span><strong>Agent Plus</strong><span>Open an agent manager</span></div>
-                </div>
-                <figcaption>Three focused pickers · suite overview</figcaption>
-              </figure>
+            {% when 'displays', 'desktop' %}
+              <fieldset class="project-scenes">
+                <legend class="visually-hidden">{{ project.name }} previews</legend>
+                {% for scene in project.scenes %}
+                  {% assign scene_id = project.id | append: '-view-' | append: forloop.index %}
+                  <input class="visually-hidden" id="{{ scene_id }}" type="radio" name="{{ project.id }}-view"{% if forloop.first %} checked{% endif %} />
+                  <label for="{{ scene_id }}">{{ scene.label }}</label>
+                  <figure>
+                    <a href="{{ scene.image | relative_url }}" aria-label="Open full-size {{ scene.label | downcase }} still">
+                      <img src="{{ scene.image | relative_url }}"
+                        {% if scene.motion %}data-still-src="{{ scene.image | relative_url }}" data-motion-src="{{ scene.motion | relative_url }}"{% endif %}
+                        width="{{ scene.width | default: 1280 }}" height="{{ scene.height | default: 800 }}" loading="lazy" alt="{{ scene.alt | escape }}" />
+                    </a>
+                    <figcaption>{{ scene.caption }}</figcaption>
+                  </figure>
+                {% endfor %}
+              </fieldset>
             {% when 'watches' %}
               <figure>
-                <img src="{{ '/assets/projects/raster90-preview.png' | relative_url }}"
-                  data-still-src="{{ '/assets/projects/raster90-preview.png' | relative_url }}"
-                  data-motion-src="{{ '/assets/projects/raster90-preview.gif' | relative_url }}"
-                  alt="Generated Raster 90 composition with canonical partly-day weather animation, date, time, steps and battery."
+                <img src="{{ project.image | relative_url }}"
+                  data-still-src="{{ project.image | relative_url }}"
+                  data-motion-src="{{ project.motion | relative_url }}"
+                  alt="Raster 90 showing a partly cloudy day, date, time, steps and battery level in pixel lettering."
                   width="466" height="466" loading="lazy" />
-                <figcaption>Generated preview · loop</figcaption>
+                <figcaption>Generated preview · looping animation</figcaption>
               </figure>
             {% else %}
               <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" loading="lazy" />
           {% endcase %}
         </div>
         <div class="project-copy">
-          <p class="project-kind">{{ project.kind }}</p>
-          <h3 id="project-{{ forloop.index }}">{{ project.name }}</h3>
-          <p class="project-description">{{ project.description }}</p>
+          <p class="project-kind">{{ project.kind | escape }}</p>
+          <h3 id="{{ heading }}">{{ project.name | escape }}</h3>
+          <p class="project-description">{{ project.description | escape }}</p>
           <nav class="project-links" aria-label="{{ project.name }} links">
             {% for link in project.links %}
-              <a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">↗</span></a>
+              <a href="{{ link.url | escape }}"{% if link.label == 'Code' %} aria-label="Code for {{ project.name | escape }}"{% endif %}>{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
             {% endfor %}
-          </nav>
+          </nav>{% if project.related %}
+            <ul class="project-related" aria-label="Related tools">
+              {% for tool in project.related %}
+                <li{% if tool.id %} id="{{ tool.id }}"{% endif %}><a href="{{ tool.url }}">{{ tool.label }} <span aria-hidden="true">↗</span></a><span>{{ tool.detail }}</span></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
         </div>
       </article>
     {% endfor %}
@@ -113,8 +104,8 @@ layout: default
 </section>
 
 <footer>
-  <span>ByeByeBryan</span>
+  <a href="#content">Back to top <span aria-hidden="true">↑</span></a>
   <a href="https://github.com/{{ site.github_username }}">github.com/{{ site.github_username }}</a>
 </footer>
 
-<script src="{{ '/assets/js/showcase.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/showcase.js' | relative_url }}?v=8f1fc6f22a" defer></script>

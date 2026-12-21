@@ -34,11 +34,21 @@ bundle exec jekyll build --destination /tmp/byebyebryan-site
 - [`Gemfile`](Gemfile) and [`Gemfile.lock`](Gemfile.lock) — Ruby dependencies.
 - [`_config.yml`](_config.yml) and [`CNAME`](CNAME) — site settings and custom domain.
 
-## Updating assets
+## Updating projects
+
+Edit the project list and opening links in `index.md`. Each project’s `id`
+is its public fragment, such as `/#niri-plus`. Keep it stable when reordering
+cards. The original `#project-1` through `#project-8` bookmarks still work
+through `legacy_id` on the six original cards and the related Fleet and Rofi links.
+
+For a gallery, give each scene a label, still image, alt text and caption.
+An optional `motion` image only plays while that scene is visible and motion
+is enabled. Check both galleries with the arrow keys and JavaScript disabled.
 
 Record media sources and hashes in the manifest, and retain applicable license
-notices. When replacing a cached image or stylesheet, update its version in the
-template. Keep still fallbacks available for paused and reduced-motion viewing.
+notices. When changing a cached asset, refresh its `?v=` value in the front
+matter or template with the first ten characters of its SHA-256 digest.
+Keep still fallbacks available for paused and reduced-motion viewing.
 
 ## Publishing
 
