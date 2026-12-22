@@ -145,8 +145,19 @@ figcaption { text-align: center; font-size: 11px; color: var(--muted); }
 .small-tools ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; margin: 0; padding: 0; list-style: none; }
 .small-tools a { font-size: 16px; font-weight: 500; }
 .small-tools p { color: var(--muted); font-size: 14px; margin: 5px 0 0; max-width: 52ch; }
-footer { padding-top: 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
-footer a { display: inline-flex; align-items: center; min-height: 36px; gap: 5px; }
+@font-face {
+  font-family: "Personal Name SC";
+  src: url("../fonts/personal-name.woff2") format("woff2");
+  font-display: swap;
+}
+footer { flex-wrap: wrap; gap: 0 18px; padding-top: 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; }
+footer a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.personal-site { color: var(--accent); }
+.personal-site [lang="zh-Hans"] { font-family: "Personal Name SC", "Songti SC", "Noto Serif CJK SC", serif; }
+@media (max-width: 540px) {
+  footer { flex-direction: column; align-items: flex-start; }
+}
 .post-body { max-width: 740px; }
 .post-body p { color: var(--muted); }
 .post-body pre { overflow: auto; padding: 16px; background: #171b20; }
