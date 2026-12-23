@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev.byebyebryan.com/sitemap.xml
+Sitemap: https://dev.byebyebryan.com/cubey/sitemap.xml
+Sitemap: https://dev.byebyebryan.com/raster90/sitemap.xml
+Sitemap: https://dev.byebyebryan.com/niri-plus/sitemap.xml
+Sitemap: https://dev.byebyebryan.com/codex-plus/sitemap.xml

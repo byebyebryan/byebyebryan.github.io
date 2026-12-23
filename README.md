@@ -61,3 +61,16 @@ Pushes to `main` deploy through GitHub Pages to
 [dev.byebyebryan.com](https://dev.byebyebryan.com/). Build locally before pushing,
 then check the Pages deployment and live site. Generated `_site/` output stays
 untracked.
+
+## Discovery and counts
+
+The main sitemap lists the portfolio, the notes index and published posts.
+Set `sitemap: false` to omit a post. Project sites build their own sitemaps.
+This host owns the shared [robots.txt](robots.txt).
+
+[Page counters](assets/counts.js) run on the listed production pages. The
+portfolio also counts selected project and GitHub link clicks. Each click
+sends one fixed code. No cookie, URL, referrer or viewer identifier goes to
+the self-hosted Plausible service. The script skips embedded pages, local
+previews and browsers with DNT or GPC enabled. Hovering and media playback
+do not count. Update the server allowlist before adding another counter.

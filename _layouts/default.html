@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{% if page.title and page.title != site.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+    <title>{% if page.url == '/' %}ByeByeBryan · Software projects and development notes{% else %}{{ page.title | escape }} | {{ site.title }}{% endif %}</title>
     <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}" />
     <link rel="canonical" href="{{ page.url | absolute_url }}" />
+    <meta property="og:site_name" content="ByeByeBryan" />
     <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}" />
     <meta property="og:title" content="{{ page.title | default: site.title | escape }}" />
     <meta property="og:description" content="{{ page.description | default: site.description | escape }}" />
@@ -22,6 +23,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}?v=c40f825e23" />
+    <script defer src="{{ '/assets/counts.js' | relative_url }}?v=63234e7585"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
