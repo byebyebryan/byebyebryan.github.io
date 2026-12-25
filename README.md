@@ -28,6 +28,7 @@ bundle exec jekyll build --destination /tmp/byebyebryan-site
 - [`notes.md`](notes.md) and [`_posts/`](_posts) — development-note index and dated articles.
 - [`_layouts/`](_layouts) — page templates.
 - [`assets/css/styles.css`](assets/css/styles.css) — layout and styling.
+- [`assets/fonts/`](assets/fonts/) — local fonts, [Space Grotesk sources and checksums](assets/fonts/space-grotesk.json), and license notices.
 - [`assets/js/showcase.js`](assets/js/showcase.js) — motion controls and still fallbacks.
 - [`assets/projects/`](assets/projects/) — media, provenance [manifest](assets/projects/manifest.json), and [license notices](assets/projects/LICENSES.txt).
 - [`scripts/`](scripts/) — asset-generation helpers, excluded from the site build.
