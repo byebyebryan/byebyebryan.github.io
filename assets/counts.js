@@ -23,7 +23,7 @@
 
   const projects = ['cubey', 'gomoku2d', 'raster90', 'niri-plus', 'fleet-plus', 'codex-plus'];
   const repositories = ['cubey', 'powered-descent-lab', 'gomoku2d', 'raster90', 'codex-plus',
-    'niri-plus', 'remote-chrome', 'lazy-serializable'];
+    'remote-chrome', 'lazy-serializable'];
   function click(event) {
     if (!event.isTrusted || event.defaultPrevented || event.button !== 0) return;
     const link = event.target.closest('a');
@@ -33,7 +33,11 @@
       if (owner !== 'byebyebryan') return;
       if (!repo) count('gh-profile');
       else if (['esp32-349', 'esp32-rlcd'].includes(repo)) count('gh-desk-displays');
+      // Keep the historical counters across the repository and domain move.
+      else if (repo === 'bryan-linux') count('gh-niri-plus');
       else if (repositories.includes(repo)) count('gh-' + repo);
+    } else if (link.origin === 'https://linux.byebyebryan.com') {
+      count('open-niri-plus');
     } else if (link.origin === 'https://gomoku2d.byebyebryan.com') {
       count('open-gomoku2d');
     } else if (link.origin === location.origin) {

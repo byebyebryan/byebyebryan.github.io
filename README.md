@@ -38,9 +38,22 @@ bundle exec jekyll build --destination /tmp/byebyebryan-site
 ## Updating projects
 
 Edit the project list and opening links in `index.md`. Each project’s `id`
-is its public fragment, such as `/#niri-plus`. Keep it stable when reordering
+is its public fragment, such as `/#bryan-linux`. Keep it stable when reordering
 cards. The original `#project-1` through `#project-8` bookmarks still work
 through `legacy_id` on the six original cards and the related Fleet and Rofi links.
+The desktop card uses the same mechanism to keep `/#niri-plus` working.
+
+## Desktop site move
+
+[The desktop site](https://linux.byebyebryan.com/) now has its own domain,
+robots file and sitemap. Keep the former `/niri-plus/` pages as static
+forwarding links. The [shared layout](_layouts/desktop-move.html) uses fixed
+destinations with the incoming search and fragment. It also includes a
+script-free link and refresh. The former agent Markdown URL points directly
+to the new Markdown document. The site and repository links retain their
+existing counter codes.
+
+## Project media
 
 For a gallery, give each scene a label, still image, alt text and caption.
 An optional `motion` image only plays while that scene is visible and motion

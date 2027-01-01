@@ -4,4 +4,7 @@ permalink: /niri-plus/setup/agent.md
 ---
 # Bryan’s Linux setup guide
 
-Niri Plus is now Bryan’s Linux. Read the [current instructions in Markdown](https://github.com/byebyebryan/bryan-linux/blob/main/docs/setup-agent.md) before making changes.
+Niri Plus is now Bryan’s Linux. Read the complete
+[agent setup guide in Markdown](https://linux.byebyebryan.com/setup/agent.md)
+before making any changes. The [HTML guide](https://linux.byebyebryan.com/setup/agent/)
+uses the same instructions.

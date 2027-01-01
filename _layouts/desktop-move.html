@@ -1,6 +1,7 @@
 ---
 layout: null
 ---
+{% assign target = 'https://linux.byebyebryan.com/' | append: page.destination -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,24 +9,19 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <title>{{ page.guide | escape }} · Bryan’s Linux</title>
-  <link rel="canonical" href="{{ page.source_url | escape }}">
+  <title>Niri Plus is now Bryan’s Linux</title>
+  <link rel="canonical" href="{{ target | escape }}">
+  <script>location.replace({{ target | jsonify }} + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ target | escape }}"></noscript>
   <style>
-    :root { color-scheme: dark; font: 1rem/1.65 system-ui, sans-serif; background: #101214; color: #eff1f2; }
-    main { max-width: 37rem; margin: 16vh auto 4rem; padding: 0 1.25rem; }
-    small { color: #9bc7ff; letter-spacing: .08em; }
-    h1 { margin: 1rem 0; line-height: 1.15; letter-spacing: -.04em; font-size: clamp(2rem, 6vw, 3.25rem); }
-    p { color: #c0c5c9; max-width: 33rem; }
-    a { color: #0f1821; display: inline-block; margin-top: 1rem; background: #83baff; border-radius: .24rem; padding: .75rem 1.15rem; text-decoration: none; font-weight: 650; }
-    a:hover, a:focus-visible { background: #bad8ff; }
+    :root { color-scheme: light dark; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 36rem; margin: 12vh auto; padding: 0 1rem; }
   </style>
 </head>
 <body>
   <main>
-    <small>Bryan’s Linux · <span lang="zh-Hans">老程的 Linux</span></small>
-    <h1>{{ page.guide | escape }}</h1>
-    <p>Niri Plus is now Bryan’s Linux. While the website moves, you can read the current guide in the project repository.</p>
-    <a href="{{ page.source_url | escape }}">Read on GitHub ↗</a>
+    <h1>Niri Plus is now Bryan’s Linux</h1>
+    <p><a href="{{ target | escape }}">Continue to the new site</a></p>
   </main>
 </body>
 </html>

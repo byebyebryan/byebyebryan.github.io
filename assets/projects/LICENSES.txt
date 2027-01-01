@@ -100,11 +100,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Niri Plus desktop, Agent Plus picker and audio control captures
-https://github.com/byebyebryan/niri-plus/tree/fbce7c6f9151f04b28545a96d31526d541d6f0dc/assets
+Bryan’s Linux desktop, Agent Plus picker and audio control captures
 
-niri-workspace.png and niri-audio.png are original full-frame reference
-captures from the staged Arch guest, 2026-11-07. niri-agents.png is an
+niri-workspace.png is an original full-frame development preview from a
+private Niri session on 2027-01-01 UTC. Copyright 2027 Bryan Bai, MIT.
+https://github.com/byebyebryan/bryan-linux/blob/a4158f075c753862063e197dc7340b3d460257fc/assets/workspace-preview-800.png
+
+Earlier captures were recorded as Niri Plus.
+https://github.com/byebyebryan/bryan-linux/tree/fbce7c6f9151f04b28545a96d31526d541d6f0dc/assets
+niri-audio.png is an original full-frame reference capture from the staged
+Arch guest, 2026-11-07. niri-agents.png is an
 original full-frame reference capture from 2026-10-31. It uses fictional
 rows rendered by Agent Plus from
 https://github.com/byebyebryan/rofi-agent-plus/tree/0230ce9288598842f5e8a6affc4593f332ba2d8a

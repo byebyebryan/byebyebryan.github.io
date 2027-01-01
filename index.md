@@ -3,7 +3,7 @@ layout: home
 title: ByeByeBryan
 lede: >-
   I build [games](#gomoku2d), simulate [flight](#powered-descent-lab) and [fluids](#cubey),
-  and tinker with my [Linux desktop](#niri-plus).
+  and tinker with my [Linux desktop](#bryan-linux).
 social_image: /assets/projects/cubey-workshop.jpg?v=9f7e0db8fe
 social_image_alt: An authored SDF hill observatory rendered by Cubey's Vulkan engine.
 projects:
@@ -111,16 +111,17 @@ projects:
         url: https://github.com/byebyebryan/esp32-349/tree/main/projects/notification-panel
       - label: Agent dashboard
         url: https://github.com/byebyebryan/esp32-rlcd/tree/main/projects/agent-dashboard
-  - name: Niri Plus
-    id: niri-plus
-    kind: Linux desktop
-    description: I keep Chrome and Kitty side by side on Niri. Take a tour of my desktop or borrow the keyboard shortcuts, launchers and audio controls for your own setup.
+  - name: Bryan’s Linux
+    id: bryan-linux
+    legacy_id: niri-plus
+    kind: Desktop shell
+    description: I built my Arch Linux desktop around Niri, a browser and a terminal. See how I switch between machines, pick up an agent session and change everyday settings from the keyboard.
     media: desktop
     scenes:
       - label: Workspace
-        image: /assets/projects/niri-workspace.png?v=ac521e98ec
-        alt: The Niri Plus site in Chrome on the left, with a sample Git project open in Kitty on the right.
-        caption: Arch reference desktop · Chrome and Kitty
+        image: /assets/projects/niri-workspace.png?v=bb94849f2a
+        alt: Chrome shows the Bryan’s Linux controls guide beside a terminal checking the public examples.
+        caption: Bryan’s Linux · development preview
       - label: Agent picker
         image: /assets/projects/niri-agents.png?v=e58b730174
         alt: A Rofi picker showing example agent windows and hosts over the tiled desktop.
@@ -130,16 +131,16 @@ projects:
         alt: A keyboard-operated Rofi menu with audio outputs, inputs and device actions.
         caption: Arch reference desktop · audio controls
     links:
-      - label: Tour Niri Plus
-        url: https://dev.byebyebryan.com/niri-plus/
+      - label: Visit the site
+        url: https://linux.byebyebryan.com/
       - label: Setup guide
-        url: https://dev.byebyebryan.com/niri-plus/setup/
+        url: https://linux.byebyebryan.com/setup/
       - label: Code
-        url: https://github.com/byebyebryan/niri-plus
+        url: https://github.com/byebyebryan/bryan-linux
     related:
       - label: Rofi launchers
         id: project-8
-        url: https://dev.byebyebryan.com/niri-plus/reference/#launchers
+        url: https://linux.byebyebryan.com/reference/#launchers
         detail: Pick a host, a tmux session or an agent.
       - label: Fleet Plus
         id: project-7

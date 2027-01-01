@@ -767,41 +767,42 @@
     },
     {
       "file": "niri-workspace.png",
-      "source_repository": "https://github.com/byebyebryan/niri-plus",
-      "source_revision": "fbce7c6f9151f04b28545a96d31526d541d6f0dc",
-      "source_path": "assets/workflow-browser-sidebar-800.png",
-      "source_sha256": "ac521e98ec9e69d75d6c656e06721bd9d35f1235f3fb4482ebc131dbb2f5a9fb",
+      "source_repository": "https://github.com/byebyebryan/bryan-linux",
+      "source_revision": "a4158f075c753862063e197dc7340b3d460257fc",
+      "source_path": "assets/workspace-preview-800.png",
+      "source_sha256": "bb94849f2ae591f3fa6b6ec6fe245f3e41e45a0a5aed56a80f305930c1e63ccd",
       "source_manifest": {
         "path": "assets/provenance.json",
-        "sha256": "68293510b671a76eba25e7e146d9743b5d714db5eb2d197ce676f4d818e09da5"
+        "sha256": "7406d163cbe140277a156f8477025d8d067f4cd060fdc3555e8fea928b881aa5"
       },
       "capture_provenance": {
-        "path": "assets/workflow-browser-sidebar-800.png",
-        "sha256": "ac521e98ec9e69d75d6c656e06721bd9d35f1235f3fb4482ebc131dbb2f5a9fb",
-        "source": "Separate unedited native grim PNG from the owned guest; exact transferred bytes.",
+        "path": "assets/workspace-preview-800.png",
+        "sha256": "bb94849f2ae591f3fa6b6ec6fe245f3e41e45a0a5aed56a80f305930c1e63ccd",
+        "source": "Unedited grim capture of a private 1280 × 800 Niri output at scale 1.",
         "license": "MIT",
-        "description": "Full native desktop: browser in the components0.4.3/SwayNC17 reference.",
-        "capture_date": "2026-11-07",
-        "capture_label": "Staged Arch Linux x86_64 guest, native 1280x800 scale 1",
-        "capture_utc": "2026-11-07T22:31:12.372760+00:00",
+        "description": "The Bryan’s Linux controls guide in Chrome beside a clean preview checkout and its generated export check in Kitty.",
+        "capture_date": "2027-01-01",
+        "capture_utc": "2027-01-01T07:25:25.159674+00:00",
+        "capture_label": "Isolated development preview of Bryan’s Linux 0.14.0",
+        "source_commit": "c1e8aadb0c40257b9fb49ada49ca3c50469049b1",
+        "capture_receipt_path": "docs/planning/bryan-linux-preview-20270101.md",
         "width": 1280,
-        "height": 800,
-        "capture_receipt_path": "docs/planning/swaync-reference-sync-20261107.md"
+        "height": 800
       },
-      "capture_receipt": "https://github.com/byebyebryan/niri-plus/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/docs/planning/swaync-reference-sync-20261107.md",
+      "capture_receipt": "https://github.com/byebyebryan/bryan-linux/blob/a4158f075c753862063e197dc7340b3d460257fc/docs/planning/bryan-linux-preview-20270101.md",
       "credit": {
         "author": "Bryan Bai",
         "license": "MIT",
-        "url": "https://github.com/byebyebryan/niri-plus/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/assets/LICENSES.txt"
+        "url": "https://github.com/byebyebryan/bryan-linux/blob/a4158f075c753862063e197dc7340b3d460257fc/assets/LICENSES.txt"
       },
-      "treatment": "Unmodified 1280 × 800 PNG from the Niri Plus Arch reference guest. The browser and terminal show public example content.",
+      "treatment": "Unmodified 1280 × 800 desktop screenshot from an isolated Niri session. Chrome shows the local controls guide and Kitty shows the development checkout.",
       "width": 1280,
       "height": 800,
-      "sha256": "ac521e98ec9e69d75d6c656e06721bd9d35f1235f3fb4482ebc131dbb2f5a9fb"
+      "sha256": "bb94849f2ae591f3fa6b6ec6fe245f3e41e45a0a5aed56a80f305930c1e63ccd"
     },
     {
       "file": "niri-agents.png",
-      "source_repository": "https://github.com/byebyebryan/niri-plus",
+      "source_repository": "https://github.com/byebyebryan/bryan-linux",
       "source_revision": "fbce7c6f9151f04b28545a96d31526d541d6f0dc",
       "source_path": "assets/agent-plus-site-800.png",
       "source_sha256": "e58b7301749ca5d3f3fe033575005e041e51861afa9fca350482489fe0f43dbd",
@@ -839,11 +840,11 @@
         "agent_review": "passed; primary visually reviewed the native still",
         "human_review": "pending"
       },
-      "capture_receipt": "https://github.com/byebyebryan/niri-plus/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/docs/planning/capture-refresh-site-800-receipt.md",
+      "capture_receipt": "https://github.com/byebyebryan/bryan-linux/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/docs/planning/capture-refresh-site-800-receipt.md",
       "credit": {
         "author": "Bryan Bai",
         "license": "MIT",
-        "url": "https://github.com/byebyebryan/niri-plus/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/assets/LICENSES.txt"
+        "url": "https://github.com/byebyebryan/bryan-linux/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/assets/LICENSES.txt"
       },
       "treatment": "Unmodified 1280 × 800 PNG from the Niri Plus Arch reference guest. The Agent Plus presentation uses fictional hosts, windows and sessions.",
       "width": 1280,
@@ -852,7 +853,7 @@
     },
     {
       "file": "niri-audio.png",
-      "source_repository": "https://github.com/byebyebryan/niri-plus",
+      "source_repository": "https://github.com/byebyebryan/bryan-linux",
       "source_revision": "fbce7c6f9151f04b28545a96d31526d541d6f0dc",
       "source_path": "assets/workflow-controls-sidebar-800.png",
       "source_sha256": "0575adab90c2a02460cc092180e0f54c945c1be15bdc7f9735234a4a018fbec5",
@@ -873,11 +874,11 @@
         "height": 800,
         "capture_receipt_path": "docs/planning/swaync-reference-sync-20261107.md"
       },
-      "capture_receipt": "https://github.com/byebyebryan/niri-plus/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/docs/planning/swaync-reference-sync-20261107.md",
+      "capture_receipt": "https://github.com/byebyebryan/bryan-linux/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/docs/planning/swaync-reference-sync-20261107.md",
       "credit": {
         "author": "Bryan Bai",
         "license": "MIT",
-        "url": "https://github.com/byebyebryan/niri-plus/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/assets/LICENSES.txt"
+        "url": "https://github.com/byebyebryan/bryan-linux/blob/fbce7c6f9151f04b28545a96d31526d541d6f0dc/assets/LICENSES.txt"
       },
       "treatment": "Unmodified 1280 × 800 PNG from the Niri Plus Arch reference guest. The browser and terminal show public example content.",
       "width": 1280,
